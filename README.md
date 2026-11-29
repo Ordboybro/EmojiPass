@@ -1,15 +1,17 @@
 # 🔐 EmojiPass
 
-> Privacy-first password generator that runs entirely in your browser.
+> Client-side password generator using the Web Crypto API.
 
 [![CI](https://github.com/Ordboybro/EmojiPass/actions/workflows/ci.yml/badge.svg)](https://github.com/Ordboybro/EmojiPass/actions/workflows/ci.yml)
 
-EmojiPass creates strong, customizable passwords locally on your device. Random values come from the browser's **Web Crypto API** (`crypto.getRandomValues()`), so generated passwords are not sent to a backend or external API.
+**[Open the live demo](https://ordboybro.github.io/EmojiPass/)**
+
+EmojiPass creates customizable passwords locally on your device. Random values come from the browser's **Web Crypto API** (`crypto.getRandomValues()`), so generated passwords are not sent to a backend or external API.
 
 ## ✨ What's new in v2.0
 
 - 🎨 Completely redesigned responsive interface
-- 🔐 Cryptographically secure random generation with unbiased random selection
+- 🔐 Cryptographically secure random index selection with rejection sampling
 - 📏 Password length from **6 to 64** characters
 - 🔠 Uppercase and lowercase letters
 - 🔢 Numbers
@@ -45,7 +47,7 @@ EmojiPass is a **client-side application**.
 
 ### About the strength estimate
 
-The entropy value is an **estimate based on the selected character pool and password length**. It is useful as a rough indicator, but it is not a security audit and does not account for every real-world attack scenario.
+The entropy value is a **rough character-pool estimate**, not a measurement of the generator's exact output distribution. Requiring at least one character from each selected category changes that distribution. It is useful as a rough indicator, but it is not a security audit and does not account for every real-world attack scenario.
 
 ## 🧰 Features
 
@@ -134,7 +136,7 @@ http://localhost:8000
 
 EmojiPass is a static site, so it can be deployed with GitHub Pages without a backend.
 
-After enabling GitHub Pages for the repository, the site can be opened from the repository's Pages URL.
+The configured demo is [available on GitHub Pages](https://ordboybro.github.io/EmojiPass/).
 
 ## 🧪 Automated quality
 
@@ -173,17 +175,6 @@ The project intentionally avoids sending generated passwords anywhere. If you ex
 
 EmojiPass is part of ORDBOY's software-development portfolio and is being improved as a practical frontend/security-oriented project.
 
-## 👨‍💻 Author
+## Project resources
 
-**ORDBOY**
-
-- GitHub: https://github.com/Ordboybro
-- Repository: https://github.com/Ordboybro/EmojiPass
-
-## 📄 License
-
-EmojiPass is released under the **MIT License**. See `LICENSE` for details.
-
-## ⭐ Support
-
-If you find EmojiPass useful or interesting, consider giving the repository a ⭐.
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [MIT License](LICENSE)
