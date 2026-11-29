@@ -86,7 +86,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 function getRandomIndex(max) {
-    if (!Number.isSafeInteger(max) || max <= 0) {
+    if (!Number.isSafeInteger(max) || max <= 0 || max > 0x100000000) {
         throw new Error("Invalid random range.");
     }
 
@@ -187,7 +187,8 @@ function calculateEntropy(password) {
 
     if (poolSize <= 1) return 0;
 
-    return Math.floor(password.length * Math.log2(poolSize));
+    // A selected emoji can occupy multiple UTF-16 code units but is one random token.
+    return Math.floor(getPasswordLength() * Math.log2(poolSize));
 }
 
 function calculateStrength(password) {
