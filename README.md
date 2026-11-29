@@ -47,7 +47,7 @@ EmojiPass is a **client-side application**.
 
 ### About the strength estimate
 
-The entropy value is a **rough character-pool estimate**, not a measurement of the generator's exact output distribution. Requiring at least one character from each selected category changes that distribution. It is useful as a rough indicator, but it is not a security audit and does not account for every real-world attack scenario.
+The entropy value is a **rough character-pool estimate**, not a measurement of the generator's exact output distribution. Requiring at least one character from each selected category changes that distribution. The length setting counts generated tokens; an emoji can contain multiple Unicode code points or UTF-16 code units, but counts as one token. It is useful as a rough indicator, but it is not a security audit and does not account for every real-world attack scenario.
 
 ## 🧰 Features
 
@@ -143,6 +143,7 @@ The configured demo is [available on GitHub Pages](https://ordboybro.github.io/E
 Every push and pull request to `main` runs lightweight CI checks covering:
 
 - JavaScript syntax
+- Generator regression tests for categories, entropy, rejection sampling and invalid settings
 - local HTML asset references
 - Web Crypto usage instead of `Math.random()`
 - required HTML metadata
